@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { UserCheck, HeartHandshake, Wrench, Check, Play, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import hero from "@/assets/plumber-hero.png";
 import faucet from "@/assets/service-faucet.jpg";
