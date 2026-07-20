@@ -35,34 +35,73 @@ const news = [
   { date: "May 16, 2018", title: "Immersion along the information highway will close the loop.", text: "User generated content in real-time will have multiple touchpoints for offshoring." },
 ];
 
+const heroSlides = [
+  {
+    title: "Provide Quality\nPlumbing Services",
+    text: "We are a company providing a wide range of maintenance and many other services needed to make your life comfortable and happy. Our high-class experts for any malfunction.",
+    img: hero,
+  },
+  {
+    title: "24/7 Emergency\nRepairs Available",
+    text: "Burst pipe? Blocked drain? Our licensed plumbers arrive fast, work clean, and get your home back to normal — any hour, any day.",
+    img: experience,
+  },
+  {
+    title: "Trusted by\nHomes & Businesses",
+    text: "From leaky faucets to commercial installations, our uniformed team delivers dependable workmanship with upfront, honest pricing.",
+    img: hero,
+  },
+];
+
 function HomePage() {
   const [tab, setTab] = useState<typeof projectTabs[number]>("All");
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  const prevSlide = () => setSlide((s) => (s - 1 + heroSlides.length) % heroSlides.length);
+  const nextSlide = () => setSlide((s) => (s + 1) % heroSlides.length);
+  const current = heroSlides[slide];
+
   return (
     <>
       {/* Hero */}
       <section className="bg-hero-gradient relative overflow-hidden text-white">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_80%_20%,white,transparent_50%)]" />
         <div className="relative mx-auto max-w-7xl px-6 pt-40 pb-24 md:pb-32 grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.05]">
-              Provide Quality<br />Plumbing Services
+          <div key={`t-${slide}`} className="animate-in fade-in slide-in-from-left-4 duration-700">
+            <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.05] whitespace-pre-line">
+              {current.title}
             </h1>
             <p className="mt-6 max-w-md text-white/80 leading-relaxed">
-              We are a company providing a wide range of maintenance and many other services needed to make your life comfortable and happy. Our high-class experts for any malfunction.
+              {current.text}
             </p>
             <div className="mt-8 flex items-center gap-4">
               <Link to="/services" className="inline-flex items-center gap-2 rounded-md bg-brand-red hover:bg-brand-red-dark px-6 py-3 font-semibold text-sm shadow-lg shadow-brand-red/30 transition">
                 Our Services <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+            <div className="mt-8 flex gap-2">
+              {heroSlides.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide(i)}
+                  aria-label={`Slide ${i + 1}`}
+                  className={`h-2 rounded-full transition-all ${i === slide ? "w-8 bg-brand-red" : "w-2 bg-white/40"}`}
+                />
+              ))}
+            </div>
           </div>
           <div className="relative">
-            <img src={hero} alt="Plumber" className="w-full max-w-md mx-auto drop-shadow-2xl" />
+            <img key={`i-${slide}`} src={current.img} alt="Plumber" className="w-full max-w-md mx-auto drop-shadow-2xl animate-in fade-in zoom-in-95 duration-700" />
             <div className="absolute -bottom-2 right-0 flex gap-1">
-              <button className="h-9 w-9 grid place-items-center rounded bg-white/10 hover:bg-white/20 border border-white/20">
+              <button onClick={prevSlide} className="h-9 w-9 grid place-items-center rounded bg-white/10 hover:bg-white/20 border border-white/20">
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <button className="h-9 w-9 grid place-items-center rounded bg-white/10 hover:bg-white/20 border border-white/20">
+              <button onClick={nextSlide} className="h-9 w-9 grid place-items-center rounded bg-white/10 hover:bg-white/20 border border-white/20">
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
