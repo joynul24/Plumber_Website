@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import faucet from "@/assets/service-faucet.jpg";
 import plumbing from "@/assets/service-plumbing.jpg";
@@ -8,25 +7,6 @@ import sewer from "@/assets/project-sewer.jpg";
 import kitchen from "@/assets/project-kitchen.jpg";
 import bathroom from "@/assets/project-bathroom.jpg";
 import experience from "@/assets/experience.jpg";
-
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — Fixnow Plumbing" },
-      {
-        name: "description",
-        content:
-          "Full range of plumbing services: faucet repairs, drain cleaning, commercial plumbing, heating & cooling, gas line and more.",
-      },
-      { property: "og:title", content: "Services — Fixnow Plumbing" },
-      {
-        property: "og:description",
-        content: "Explore Fixnow's full range of professional plumbing services.",
-      },
-    ],
-  }),
-  component: ServicesPage,
-});
 
 const items = [
   { title: "Plumbing Services", img: plumbing },
@@ -39,7 +19,7 @@ const items = [
   { title: "Renovation Service", img: kitchen },
 ];
 
-function ServicesPage() {
+export default function Services() {
   return (
     <>
       <PageHero title="Services" current="All Services" />

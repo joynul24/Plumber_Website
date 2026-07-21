@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import bathroom from "@/assets/project-bathroom.jpg";
@@ -7,22 +6,6 @@ import sewer from "@/assets/project-sewer.jpg";
 import faucet from "@/assets/service-faucet.jpg";
 import plumbing from "@/assets/service-plumbing.jpg";
 import drain from "@/assets/service-drain.jpg";
-
-export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Gallery — Fixnow Plumbing" },
-      {
-        name: "description",
-        content:
-          "Browse our recent plumbing projects: bathroom installations, kitchen modeling, sewer cleaning and more.",
-      },
-      { property: "og:title", content: "Gallery — Fixnow Plumbing" },
-      { property: "og:description", content: "See our recent plumbing work." },
-    ],
-  }),
-  component: GalleryPage,
-});
 
 const tabs = [
   "All",
@@ -34,7 +17,7 @@ const tabs = [
 ];
 const images = [bathroom, plumbing, sewer, kitchen, drain, faucet, kitchen, plumbing, sewer];
 
-function GalleryPage() {
+export default function Gallery() {
   const [tab, setTab] = useState("All");
   return (
     <>

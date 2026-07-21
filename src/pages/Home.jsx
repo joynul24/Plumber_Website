@@ -1,14 +1,14 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import {
-  UserCheck,
-  HeartHandshake,
-  Wrench,
-  Check,
-  Play,
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-} from "lucide-react";
+  LuUserCheck as UserCheck,
+  LuHeartHandshake as HeartHandshake,
+  LuWrench as Wrench,
+  LuCheck as Check,
+  LuPlay as Play,
+  LuChevronLeft as ChevronLeft,
+  LuChevronRight as ChevronRight,
+  LuArrowRight as ArrowRight,
+} from "react-icons/lu";
 import { useEffect, useState } from "react";
 
 import hero from "@/assets/plumber-hero.png";
@@ -23,10 +23,6 @@ import sewer from "@/assets/project-sewer.jpg";
 import { SectionTitle } from "@/components/site/SectionTitle";
 import { Testimonials } from "@/components/site/Testimonials";
 import { CtaBanner } from "@/components/site/CtaBanner";
-
-export const Route = createFileRoute("/")({
-  component: HomePage,
-});
 
 const services = [
   { title: "Faucet & Leak Repairs", img: faucet },
@@ -81,7 +77,7 @@ const heroSlides = [
   },
 ];
 
-function HomePage() {
+export default function Home() {
   const [tab, setTab] = useState("All");
   const [slide, setSlide] = useState(0);
 

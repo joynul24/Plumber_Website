@@ -1,6 +1,13 @@
-import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Search, Menu, X, Droplet, Phone, MapPin } from "lucide-react";
+import {
+  LuSearch as Search,
+  LuMenu as Menu,
+  LuX as X,
+  LuDroplet as Droplet,
+  LuPhone as Phone,
+  LuMapPin as MapPin,
+} from "react-icons/lu";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -16,7 +23,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -30,7 +37,7 @@ export function SiteHeader() {
     const q = query.trim();
     if (!q) return;
     setSearchOpen(false);
-    navigate({ to: "/services", search: { q } });
+    navigate(`/services?q=${encodeURIComponent(q)}`);
   };
 
   return (

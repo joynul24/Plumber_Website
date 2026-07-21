@@ -1,28 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { LuMapPin as MapPin, LuPhone as Phone, LuMail as Mail } from "react-icons/lu";
 import { PageHero } from "@/components/site/PageHero";
 import cta from "@/assets/plumber-cta.png";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us — Fixnow Plumbing" },
-      {
-        name: "description",
-        content:
-          "Get in touch with Fixnow for plumbing quotes, service booking and 24/7 emergency calls.",
-      },
-      { property: "og:title", content: "Contact Us — Fixnow Plumbing" },
-      {
-        property: "og:description",
-        content: "Reach the Fixnow team for quotes, bookings and emergency plumbing.",
-      },
-    ],
-  }),
-  component: ContactPage,
-});
-
-function ContactPage() {
+export default function Contact() {
   return (
     <>
       <PageHero title="Contact Us" current="Contact Us" />

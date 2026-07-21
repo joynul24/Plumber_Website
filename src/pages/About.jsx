@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Target, Users, Phone } from "lucide-react";
+import { LuTarget as Target, LuUsers as Users, LuPhone as Phone } from "react-icons/lu";
 import { PageHero } from "@/components/site/PageHero";
 import { Testimonials } from "@/components/site/Testimonials";
 import { CtaBanner } from "@/components/site/CtaBanner";
@@ -9,25 +8,6 @@ import drain from "@/assets/service-drain.jpg";
 import experience from "@/assets/experience.jpg";
 import cta from "@/assets/plumber-cta.png";
 
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us — Fixnow Plumbing" },
-      {
-        name: "description",
-        content:
-          "Fixnow is a certified plumbing company with 25+ years of experience and a dedicated team of expert plumbers.",
-      },
-      { property: "og:title", content: "About Us — Fixnow Plumbing" },
-      {
-        property: "og:description",
-        content: "Learn about Fixnow's mission, values and expert plumbing team.",
-      },
-    ],
-  }),
-  component: AboutPage,
-});
-
 const team = [
   { name: "Michale Joe", role: "Senior Plumber", img: cta },
   { name: "Robert Smith", role: "Junior Plumber", img: plumbing },
@@ -36,7 +16,7 @@ const team = [
   { name: "Michale John", role: "Senior Plumber", img: cta },
 ];
 
-function AboutPage() {
+export default function About() {
   return (
     <>
       <PageHero title="About Us" current="About Us" />

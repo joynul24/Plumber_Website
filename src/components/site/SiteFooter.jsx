@@ -1,5 +1,15 @@
-import { Link } from "@tanstack/react-router";
-import { Facebook, Twitter, Linkedin, MapPin, Mail, Phone, Droplet } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  FaFacebook as Facebook,
+  FaTwitter as Twitter,
+  FaLinkedin as Linkedin,
+} from "react-icons/fa";
+import {
+  LuMapPin as MapPin,
+  LuMail as Mail,
+  LuDroplet as Droplet,
+  LuPhone as Phone,
+} from "react-icons/lu";
 
 export function SiteFooter() {
   return (

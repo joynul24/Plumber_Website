@@ -1,5 +1,5 @@
 import plumber from "@/assets/plumber-cta.png";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 
 export function CtaBanner() {
   return (

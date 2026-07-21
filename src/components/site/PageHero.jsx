@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { LuChevronRight as ChevronRight } from "react-icons/lu";
 
 export function PageHero({ title, current }) {
   return (
