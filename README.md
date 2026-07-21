@@ -40,7 +40,7 @@ This project was specifically designed to solve real-world problems that plumbin
 
 *(Add live demo link and screenshots here to give buyers an instant preview)*
 
-* 🔗 **Live Demo:** [Click Here to View Live Website](https://your-demo-link.com)
+* 🔗 **Live Demo:** [Click Here to View Live Website](https://plumber-website-lyart.vercel.app/)
 * 📱 **Mobile Ready:** Tested across all modern screen resolutions.
 
 ---
@@ -63,9 +63,9 @@ Are you a plumbing contractor, service business owner, or agency looking for a h
 
 Let's discuss how we can grow your business through a powerful web presence!
 
-* 📧 **Email:** your-email@example.com
-* 💼 **LinkedIn:** [linkedin.com/in/your-profile](https://www.linkedin.com/in/devjoynul/)
-* 🌐 **Portfolio:** [your-portfolio-link.com](https://devjoynul26.vercel.app/)
+* 📧 **Email:** joynul.dev@gmail.com
+* 💼 **LinkedIn:** (https://www.linkedin.com/in/devjoynul/)
+* 🌐 **Portfolio:** (https://devjoynul26.vercel.app/)
 * 💬 **WhatsApp / Direct Contact:** +8801328814843
 
 ---
